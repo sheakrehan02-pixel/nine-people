@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine People</title>
+<meta name="description" content="A 1916 formula still helps set chemotherapy doses. It was built from nine people. Meet them, then take one away and see what changes.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Nine people</h1>
+  <p>Many chemotherapy doses are set by how much skin you have. Hospitals don’t measure that. They work it out from your height and weight, often with a formula from 1916.</p>
+  <p>These are all the people it was built from. Pick one to read about them and see what the formula does without them.</p>
+</header>
+
+<main>
+<section id="lineup" aria-label="The nine people">
+  <div id="row"></div>
+  <div id="desk">
+    <div id="story" aria-live="polite"></div>
+    <div id="sum" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="you">
+  <div class="words">
+    <h2>What it says about you</h2>
+    <p>Drag the dot to a height and weight, or use the sliders. The paper figures mark where the nine were.</p>
+    <p>The shading shows how far the 1916 formula sits from one made in 1978 with 81 people, including premature babies. Where the map is pale, the two agree. The dark areas are where the nine had nobody, or only one person.</p>
+    <label for="cm">Height <output id="cmOut"></output></label><input id="cm" type="range" min="45" max="205" step="1" value="168">
+    <label for="kg">Weight <output id="kgOut"></output></label><input id="kg" type="range" min="2" max="180" step="1" value="64">
+    <div class="presets" id="presets"></div>
+  </div>
+  <div id="mapWrap"><div id="key"></div><canvas id="map" aria-hidden="true"></canvas></div>
+  <div id="answer" aria-live="polite"></div>
+</section>
+
+<section id="how">
+  <h2>How do you measure someone’s skin?</h2>
+  <p class="wide">You weigh a picture of it. Eugene Du Bois, a doctor at Bellevue Hospital in New York, and his cousin Delafield, who knew engineering and math, described the method in 1915.</p>
+  <ol>
+    <li><canvas data-step="1" aria-hidden="true"></canvas><p>The person put on tight underwear, socks and thin cotton gloves. The cousins pasted strips of gummed manila paper over all of it, the kind shops used to close parcels. The face came last, with two holes left to breathe through. Hands were painted with warm paraffin wax.</p></li>
+    <li><canvas data-step="2" aria-hidden="true"></canvas><p>They cut the paper body off with bandage scissors, then cut it into pieces small enough to lie flat.</p></li>
+    <li><canvas data-step="3" aria-hidden="true"></canvas><p>They laid the pieces on photographic paper and left them in the sun. The paper darkened everywhere the pieces weren’t, leaving a pattern of the whole person.</p></li>
+    <li><canvas data-step="4" aria-hidden="true"></canvas><p>They cut the patterns out and weighed them. They knew what one square centimeter of the paper weighed, so the weight gave them the area.</p></li>
+  </ol>
+</section>
+
+<section id="fair">
+  <div class="words">
+    <h2>Nine was nearly enough</h2>
+    <p>It would be easy to stop at “doctors rely on nine people from 1916” and leave you worried. The numbers don’t support that.</p>
+    <p>For a 70 kg adult of average height, you can throw out any one of the nine and the answer moves by less than 1%. A team that went back to all 42 people the cousins ever measured found the formula was fine for adults too. They still said to stop using it, because nine is too few to rest on.</p>
+    <p>The trouble is at the edges. One person stands for every heavy patient, and one toddler stands for every baby. For a newborn, the 1978 study found the formula came out about 8% too low.</p>
+  </div>
+  <div class="words">
+    <h2>The story changes each time it’s told</h2>
+    <p>A 2010 paper on cancer patients says the nine were cast in plaster of Paris. A 2022 paper says they were measured with a tape. The cousins did try plaster, and wrote that it was “too stiff”. Tape was for a separate method they invented alongside.</p>
+    <p>It happens with other formulas. The next one is usually said to come from 39 people. A Chicago doctor writing in 1936 listed 35: two baby boys, two older boys, 12 men and 19 women.</p>
+  </div>
+</section>
+
+<section id="crowds">
+  <h2>Other formulas, other crowds</h2>
+  <p class="wide">One dot is one person.</p>
+  <article>
+    <canvas data-n="35" role="img" aria-label="35 dots"></canvas>
+    <div><h3>35 or 39 people: is this heartbeat too long?</h3>
+    <p>The QT interval is how long the heart’s main chambers take to fire and reset. It gets shorter as the heart speeds up, so doctors correct it to what it would be at 60 beats a minute. Henry Bazett’s 1920 correction is still a standard one. The same year in Denmark, Louis Fridericia published another from 50 people. They agree at 60 and drift apart from there.</p>
+    <label for="bpm">Heart rate <output id="bpmOut"></output></label><input id="bpm" type="range" min="45" max="130" value="100">
+    <p class="result" id="qtOut" aria-live="polite"></p></div>
+  </article>
+  <article>
+    <canvas data-n="249" role="img" aria-label="249 dots"></canvas>
+    <div><h3>249 patients: how well do the kidneys clear a drug?</h3>
+    <p>Donald Cockcroft and Henry Gault published this one in 1976, and many drug labels still use it. About 96% of the patients were men. For a woman you take 15% off the answer. The US National Kidney Foundation says that 15% was estimated, not worked out from measurements, and now recommends moving to newer equations.</p></div>
+  </article>
+  <article>
+    <canvas data-n="0" role="img" aria-label="An empty space with no dots"></canvas>
+    <div><h3>No study at all: your maximum heart rate</h3>
+    <p>“220 minus your age” is on gym posters everywhere. It came from a 1971 review whose authors put together results from other people’s work, with no statistics behind the line. In 2001 a team pooled 351 studies of 18,712 people and got 208 minus 0.7 times your age.</p>
+    <label for="age">Age <output id="ageOut"></output></label><input id="age" type="range" min="10" max="90" value="17">
+    <p class="result" id="hrOut" aria-live="polite"></p></div>
+  </article>
+  <article class="tall">
+    <canvas data-n="25000" role="img" aria-label="25,000 dots, filling the space"></canvas>
+    <div><h3>25,000 patients: normal temperature</h3>
+    <p>So is the answer just more people? Carl Wunderlich took the temperatures of about 25,000 patients in Leipzig from 1851 and gave us 37°C, or 98.6°F. Large modern studies find it’s lower, around 36.6°C.</p>
+    <p>A Stanford team compared three groups of Americans across 157 years and found the average falling by 0.03°C for every decade of birth. Wunderlich may well have been right about the people in front of him. A big crowd can still be the wrong crowd, or the right one a long time ago.</p></div>
+  </article>
+</section>
+
+<section id="notes">
+  <h2>Check the work</h2>
+  <p>Every weight, height and area comes from Table 3 of the 1916 paper. Feeding them back through the cousins’ method gives average misses of 3.3%, 2.2% and 1.7% for the three formulas they tried, the same figures they printed. The test file in the project does this each time it runs.</p>
+  <p>When you take someone out, the page redoes the cousins’ search on whoever is left. With all nine in, a computer lands on slightly different powers from theirs, 0.441 and 0.677. They found the best ones by plotting a curve by hand, and the bottom of that curve is nearly flat: their version misses by 1.71% on average and the computer’s by 1.67%.</p>
+  <p>Two others were measured and left out. Fab. S., a boy of 12, was measured with sticking plaster, which came out about 3.3% too high. R. L. was a man of 43 with no legs, so the formula had no height to use.</p>
+  <p>The figures are drawn to each person’s height. Their build is worked out from height and weight, so it’s a guess at their shape and not a likeness. Ages come from the 1915 paper and a textbook table from the same period; the two disagree by a year for Gerald S.</p>
+  <p><strong>This page is for reading, not for medicine.</strong> Don’t use it to work out a dose or judge a test result.</p>
+  <h3>Sources</h3>
+  <ul>
+    <li>D. Du Bois and E. F. Du Bois, 1915, the measuring method. <a href="https://zenodo.org/record/1497515">Free copy</a></li>
+    <li>D. Du Bois and E. F. Du Bois, 1916, the formula. <a href="https://zenodo.org/records/1423319">Free copy</a></li>
+    <li>G. Lusk, <i>The Elements of the Science of Nutrition</i>, ages and remarks. <a href="https://chestofbooks.com/health/nutrition/Science/The-Regulation-Of-Temperature-Part-4.html">Table</a></li>
+    <li>J. C. Aub’s memoir of Eugene Du Bois, for his birthday, his cousin and his rule about going first. <a href="https://www.nasonline.org/wp-content/uploads/2024/06/dubois-eugene.pdf">PDF</a></li>
+    <li>Shuter and Aslani, 2000, all 42 people. <a href="https://doi.org/10.1007/s004210050679">doi</a></li>
+    <li>Haycock, Schwartz and Wisotsky, 1978, 81 people. <a href="https://doi.org/10.1016/s0022-3476(78)80601-5">doi</a></li>
+    <li>Redlarski and others, 2016, where skin area is used. <a href="https://doi.org/10.1038/srep27966">doi</a></li>
+    <li>Sacco and others, 2010, the plaster version. <a href="https://doi.org/10.1371/journal.pone.0008933">doi</a></li>
+    <li>“It Is Time to Abandon the Use of Body Surface Area Derived From a 100-Year-Old Formula”, 2022, the tape version. <a href="https://www.amjmed.com/article/S0002-9343(22)00336-9/fulltext">Article</a></li>
+    <li>W. Adams, 1936, the count of Bazett’s people. <a href="https://www.jci.org/articles/view/100784">Article</a></li>
+    <li>Bazett’s 39 people, and how often the two corrections disagree in one hospital. <a href="https://doi.org/10.7759/cureus.9317">doi</a></li>
+    <li>A. J. Moss on Fridericia’s 50 people. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6932230">Article</a></li>
+    <li>Cockcroft and Gault, 1976. <a href="https://doi.org/10.1159/000180580">doi</a> The 96% is from <a href="https://doi.org/10.1186/s12882-021-02588-4">a 2021 study</a>, and the 15% from the <a href="https://www.kidney.org/professionals/kdoqi/cockcroft-gault-equation-estimating-creatinine-clearance">National Kidney Foundation</a></li>
+    <li>Tanaka, Monahan and Seals, 2001, maximum heart rate. <a href="https://doi.org/10.1016/s0735-1097(00)01054-8">doi</a> The history of 220 is in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4831892">this comparison</a></li>
+    <li>Protsiv and others, 2020, body temperature. <a href="https://doi.org/10.7554/eLife.49555">doi</a></li>
+  </ul>
+  <p>Made by Rehan Sheak. <a href="https://github.com/sheakrehan02-pixel/nine-people">The code and the data are here.</a></p>
+</section>
+</main>
+<script src="people.js"></script><script src="formulas.js"></script><script src="figure.js"></script><script src="page.js"></script>
+</body>
+</html>
